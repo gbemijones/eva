@@ -1,0 +1,20 @@
+# Eva voice models, pinned by size and SHA-256 (verified 2026-11-26 against the owner's working copies).
+# Columns (tab-separated): group  type  size  sha256  source  target
+#   type file:    download source (a URL) to target (relative to the models folder)
+#   type archive: download source (a .tar.bz2 URL); its members are listed below it
+#   type member:  a path inside the group's archive, installed at target
+# Groups asr, kws, vad and speaker are required. whisper is optional (./scripts/setup.sh --whisper).
+# Hugging Face URLs are pinned to a commit. GitHub release assets (rolling tags) are trusted only by their hash:
+# a mismatch stops setup; it is never "fixed" by updating the hash without review.
+asr	file	652282309	92a10bd9c23936ea0566c29f963bc57c2a5df4261b6a8921c39abea66557ca8b	https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/84b478d541cdbf0c296a7ab5f1e20a6f8f998114/encoder.int8.onnx	asr/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/encoder.int8.onnx
+asr	file	7257753	4d097bae3bac5c96018d5293ba39f1b657296102b142affda40378f38b020f41	https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/84b478d541cdbf0c296a7ab5f1e20a6f8f998114/decoder.int8.onnx	asr/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/decoder.int8.onnx
+asr	file	1739080	77a29f3e5ac7d37074e0af465391b80f314015d5b97f0f90c6c7767f1d56f428	https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/84b478d541cdbf0c296a7ab5f1e20a6f8f998114/joiner.int8.onnx	asr/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/joiner.int8.onnx
+asr	file	9384	ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d	https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/84b478d541cdbf0c296a7ab5f1e20a6f8f998114/tokens.txt	asr/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/tokens.txt
+kws	archive	17626723	f170013b4716e41b62b9bfd809687c207cef798ef9bc6534d524e17af9b6561a	https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01.tar.bz2	-
+kws	member	4807159	1e721676515bcd42a186979733981213c66c80db680e1cc582dfedf3be76e678	sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx	kws/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx
+kws	member	277985	e40ff43297abe815e8898494c17e71bba2152d9d40fa3eb803f75d0f7533329a	sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx	kws/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx
+kws	member	163380	eae9da0c7e1e6c6a3f4cc42d167899c388f6c6701b94cb96320e4f55df79624c	sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx	kws/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx
+kws	member	5006	fd2ded4050a55d2b1578870ba8697d02371980217806b7558bd0a5cc60f3ba53	sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/tokens.txt	kws/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01/tokens.txt
+vad	file	643854	9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6	https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx	vad/silero_vad.onnx
+speaker	file	29596979	98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5	https://huggingface.co/csukuangfj/speaker-embedding-models/resolve/a8055d6daef723a6a4ecf4de233708575bf4994f/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx	speaker/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx
+whisper	file	147964211	a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.en.bin	whisper/ggml-base.en.bin

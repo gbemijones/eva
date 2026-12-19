@@ -1,0 +1,18 @@
+{
+  "topics": [
+    "top world headlines",
+    "technology",
+    "AI industry",
+    "business and economy"
+  ],
+  "preferredSources": [
+    "reuters.com",
+    "apnews.com",
+    "bbc.com"
+  ],
+  "regions": [
+    "global"
+  ],
+  "spokenSentences": 8,
+  "maxSearches": 3
+}

@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "chatgptModel": "gpt-6.2-sol",
+  "effort": "low",
+  "maxTokens": 1024,
+  "historyTurns": 12,
+  "historyRetentionDays": 30,
+  "maxToolRounds": 6,
+  "webSearch": true,
+  "webSearchMaxUses": 3,
+  "requestTimeoutSeconds": 60,
+  "confirmTimeoutSeconds": 60,
+  "caps": {
+    "anthropicWarnUsd": 10,
+    "anthropicCapUsd": 15,
+    "totalCapUsd": 30
+  },
+  "personality": {
+    "sass": "medium",
+    "humour": "medium",
+    "warmth": "medium",
+    "formality": "low",
+    "verbosity": "low",
+    "energy": "medium"
+  },
+  "yabEveryNExchanges": 4,
+  "offLimits": [
+    "health",
+    "money troubles",
+    "grief and family losses",
+    "anything involving abuse or crime",
+    "anything I told you privately and marked as not for jokes"
+  ],
+  "peopleAround": false
+}

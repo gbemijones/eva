@@ -1,0 +1,11 @@
+{
+  "meetingPrep": { "maxEmails": 5, "maxDocs": 3 },
+  "inboxTriage": { "days": 2, "maxMessages": 30 },
+  "headsUps": {
+    "enabled": true,
+    "minutesBefore": 10,
+    "pollMinutes": 5,
+    "vipSenders": [],
+    "quietHours": { "start": "22:00", "end": "07:00" }
+  }
+}

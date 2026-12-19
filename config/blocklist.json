@@ -1,0 +1,6 @@
+{
+  "apps": ["System Settings", "System Preferences", "Keychain Access", "Terminal", "iTerm2", "Passwords", "1Password", "1Password 7", "Bitwarden", "LastPass", "Dashlane", "KeePassXC"],
+  "hosts": ["chatgpt.com", "chat.openai.com", "openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "poe.com", "accounts.google.com"],
+  "hostWords": ["bank", "paypal", "stripe", "wise", "revolut", "venmo", "klarna"],
+  "urlWords": ["checkout", "payment", "billing", "cart", "/pay", "wallet", "card-details"]
+}

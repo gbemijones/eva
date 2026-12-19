@@ -1,0 +1,35 @@
+# Local build of Eva.app (Milestone 8): signed with the self-signed "Eva Code Signing" identity
+# (decision 7), not notarized, never published. `npm run package` builds the helper and the app.
+appId: com.eva.app
+productName: Eva
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+asarUnpack:
+  - "**/*.node"
+  - "**/*.dylib"
+  - "**/mic-worklet.js"
+extraResources:
+  - from: config
+    to: config
+  - from: helper/build/EvaHelper.app
+    to: EvaHelper.app
+npmRebuild: false
+publish: null
+mac:
+  target: dir
+  category: public.app-category.productivity
+  identity: Eva Code Signing
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  notarize: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  minimumSystemVersion: "13.0"
+  extendInfo:
+    LSUIElement: true
+    NSMicrophoneUsageDescription: Eva listens for "Eva" and your requests. Audio stays on this Mac.
+    NSAppleEventsUsageDescription: Eva uses Reminders, Notes, Messages, Spotify and Terminal when you ask.

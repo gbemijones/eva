@@ -1,0 +1,23 @@
+{
+  "lastVerified": "2026-11-22",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "currency": "USD",
+  "models": {
+    "claude-sonnet-5-5": {
+      "inputPerMTok": 2,
+      "outputPerMTok": 10,
+      "cacheWrite5mPerMTok": 2.5,
+      "cacheWrite1hPerMTok": 4,
+      "cacheReadPerMTok": 0.1
+    },
+    "gpt-6.2-sol": {
+      "inputPerMTok": 2,
+      "outputPerMTok": 10,
+      "cacheWrite5mPerMTok": 2.5,
+      "cacheWrite1hPerMTok": 2.5,
+      "cacheReadPerMTok": 0.1
+    }
+  },
+  "webSearchPer1000": 10,
+  "openaiSource": "https://developers.openai.com/api/docs/pricing (checked 2026-11-24; prices for input up to 272K tokens)"
+}

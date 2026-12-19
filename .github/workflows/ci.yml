@@ -1,0 +1,46 @@
+# Checks on every push and pull request: typecheck, unit tests (including the setup download
+# tests) and an unsigned-certificate package build, on Intel and Apple Silicon Macs; plus a
+# secret scan. Live tests (real API calls) stay skipped: they need keys and cost money.
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            arch: x86_64
+          - runner: macos-15
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Package (ad-hoc signed, no local certificate on CI)
+        run: npm run package:adhoc
+      - name: Check the build
+        run: |
+          codesign --verify --deep --strict dist/mac/Eva.app
+          test "$(lipo -archs dist/mac/Eva.app/Contents/MacOS/Eva)" = "${{ matrix.arch }}"
+          test "$(lipo -archs dist/mac/Eva.app/Contents/Resources/EvaHelper.app/Contents/MacOS/EvaHelper)" = "${{ matrix.arch }}"
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
